@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
   Bold,
@@ -17,6 +17,45 @@ import {
 import './styles.css';
 
 const API_URL = 'http://localhost:8080/api/email/send-excel';
+const DEFAULT_SUBJECT = 'Application for Java Full Stack Developer Opportunities - Shubham Gupta';
+const DEFAULT_MESSAGE_HTML = `
+  <p>Dear Recruiter,</p>
+  <p>
+    I hope you are doing well. I am writing to express my interest in suitable
+    <strong>Java Backend Developer</strong>, <strong>Spring Boot Developer</strong>,
+    or <strong>Full Stack Developer</strong> opportunities within your organization or network.
+  </p>
+  <p>
+    Please find my resume attached for your review. I would be glad to discuss
+    how my experience and technical skills can contribute to your team.
+  </p>
+  <p><strong>Candidate Details</strong></p>
+  <table style="border-collapse:collapse;width:100%;max-width:620px;">
+    <tbody>
+      <tr><td style="padding:6px 0;font-weight:700;width:150px;">First Name</td><td style="padding:6px 0;">Shubham</td></tr>
+      <tr><td style="padding:6px 0;font-weight:700;">Last Name</td><td style="padding:6px 0;">Gupta</td></tr>
+      <tr><td style="padding:6px 0;font-weight:700;">Skills</td><td style="padding:6px 0;">Java, Spring Boot, Spring MVC, React, MySQL, PostgreSQL, JavaScript, HTML, CSS</td></tr>
+      <tr><td style="padding:6px 0;font-weight:700;">Experience</td><td style="padding:6px 0;">2.5 years</td></tr>
+      <tr><td style="padding:6px 0;font-weight:700;">Date of Birth</td><td style="padding:6px 0;">11/07/2001</td></tr>
+      <tr><td style="padding:6px 0;font-weight:700;">Email</td><td style="padding:6px 0;">shubhamgupta7845@gmail.com</td></tr>
+      <tr><td style="padding:6px 0;font-weight:700;">Alternate Email</td><td style="padding:6px 0;">shubh7905456700@gmail.com</td></tr>
+      <tr><td style="padding:6px 0;font-weight:700;">Phone</td><td style="padding:6px 0;">7084452413</td></tr>
+      <tr><td style="padding:6px 0;font-weight:700;">Location</td><td style="padding:6px 0;">Lucknow, Uttar Pradesh</td></tr>
+      <tr><td style="padding:6px 0;font-weight:700;">Notice Period</td><td style="padding:6px 0;">30 days</td></tr>
+    </tbody>
+  </table>
+  <p>
+    I would appreciate it if you could consider my profile for any role that
+    matches my skills and experience.
+  </p>
+  <p>
+    Thank you for your time and consideration.
+  </p>
+  <p>
+    Regards,<br />
+    <strong>Shubham Gupta</strong>
+  </p>
+`;
 
 function htmlToPlainText(html) {
   const container = document.createElement('div');
@@ -27,8 +66,8 @@ function htmlToPlainText(html) {
 function App() {
   const editorRef = useRef(null);
   const [file, setFile] = useState(null);
-  const [subject, setSubject] = useState('');
-  const [messageHtml, setMessageHtml] = useState('');
+  const [subject, setSubject] = useState(DEFAULT_SUBJECT);
+  const [messageHtml, setMessageHtml] = useState(DEFAULT_MESSAGE_HTML);
   const [images, setImages] = useState([]);
   const [documents, setDocuments] = useState([]);
   const [status, setStatus] = useState({ type: 'idle', text: '' });
@@ -38,6 +77,12 @@ function App() {
   const messageText = useMemo(() => htmlToPlainText(messageHtml), [messageHtml]);
   const attachments = useMemo(() => [...images, ...documents], [images, documents]);
   const canSend = file && subject.trim() && messageText && !isSending;
+
+  useEffect(() => {
+    if (editorRef.current && !editorRef.current.innerHTML) {
+      editorRef.current.innerHTML = DEFAULT_MESSAGE_HTML;
+    }
+  }, []);
 
   function runFormat(command) {
     editorRef.current?.focus();
@@ -146,6 +191,7 @@ function App() {
                 aria-label="Email message"
                 data-placeholder="Write the email message"
                 onInput={handleEditorInput}
+                suppressContentEditableWarning
               />
             </div>
           </div>

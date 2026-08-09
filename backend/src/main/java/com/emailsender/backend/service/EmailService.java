@@ -151,7 +151,7 @@ public class EmailService {
                             </tr>
                             <tr>
                               <td style="padding:18px 28px;background:#f7faf9;border-top:1px solid #e2ebe7;color:#667a75;font-size:12px;line-height:1.5;">
-                                Sent from Email Sender
+                                Resume and supporting documents are attached for review.
                               </td>
                             </tr>
                           </table>
